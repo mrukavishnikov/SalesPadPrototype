@@ -1,0 +1,75 @@
+### SalesPad API Demo
+### Use with VS Code REST Client extension
+
+@baseUrl = http://localhost:3000
+
+### After creating a lead, copy the ID and paste it here:
+@leadId = 38222eec-0708-4f50-a8d0-3010a397b162
+
+### ============================================
+### STEP 1: Health Check
+### ============================================
+
+GET {{baseUrl}}/health
+
+### ============================================
+### STEP 2: Create a Lead (RUN THIS FIRST)
+### ============================================
+### Copy "id" from response and paste into @leadId above
+
+POST {{baseUrl}}/lead
+Content-Type: application/json
+
+{
+  "name": "John Smith",
+  "email": "john.smith@example.com",
+  "phone": "+1-555-0123",
+  "metadata": {
+    "source": "website",
+    "campaign": "demo"
+  }
+}
+
+### ============================================
+### STEP 3: Send Outbound Message
+### ============================================
+
+POST {{baseUrl}}/send
+Content-Type: application/json
+
+{
+  "leadId": "{{leadId}}",
+  "channel": "email",
+  "subject": "Quick question about your needs",
+  "body": "Hi John, I noticed you checked out our product. Would love to learn more about what you're looking for. Do you have 15 minutes this week for a quick call?"
+}
+
+### ============================================
+### STEP 4: Simulate Prospect Reply
+### ============================================
+
+POST {{baseUrl}}/reply
+Content-Type: application/json
+
+{
+  "leadId": "{{leadId}}",
+  "channel": "email",
+  "body": "Hi! Yes, I'm interested. We're looking for a solution to automate our sales outreach. What pricing options do you have?"
+}
+
+### ============================================
+### STEP 5: Generate AI Reply
+### ============================================
+
+POST {{baseUrl}}/ai/reply
+Content-Type: application/json
+
+{
+  "leadId": "{{leadId}}"
+}
+
+### ============================================
+### STEP 6: Get Lead with Full History
+### ============================================
+
+GET {{baseUrl}}/lead/{{leadId}}
